@@ -1,6 +1,6 @@
 # Crime Rate Analyzer
 
-Simple Django + ML demo for viva.
+Simple Django + ML 
 
 ## Setup
 
