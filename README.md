@@ -1,6 +1,6 @@
 # Crime Rate Analyzer
-
-Simple Django + ML 
+# Live link 
+https://crime-rate-analyzer.onrender.com
 
 ## Setup
 
