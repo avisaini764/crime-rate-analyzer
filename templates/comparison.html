@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}State Comparison{% endblock %}
+{% block content %}
+<h3 class="mb-4">City Comparison</h3>
+<form method="get" class="mb-3">
+    <label class="form-label">Cities (Ctrl+Click)</label>
+    <select name="states" class="form-select mb-2" multiple size="6">
+        {% for s in states %}
+        <option value="{{ s }}" {% if s in selected_states %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <label class="form-label">Crime Type (optional)</label>
+    <select name="crime_type" class="form-select mb-2">
+        <option value="">All crimes</option>
+        {% for c in crime_types %}
+        <option value="{{ c }}" {% if c == selected_crime %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-primary">Compare</button>
+</form>
+<div class="card p-3 chart-box"><canvas id="cmpChart"></canvas></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ds = {{ cmp_datasets|safe }};
+const colors = ['#3b82f6','#ef4444','#10b981','#f59e0b','#8b5cf6'];
+ds.forEach((d,i)=>{ d.borderColor=colors[i%colors.length]; d.fill=false; });
+new Chart(document.getElementById('cmpChart'), {
+    type: 'line',
+    data: { labels: {{ cmp_years|safe }}, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
+{% endblock %}

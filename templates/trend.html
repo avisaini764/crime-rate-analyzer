@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Trend Analysis{% endblock %}
+{% block content %}
+<h3 class="mb-4">Trend Analysis</h3>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <label class="form-label small">City</label>
+        <select name="state" class="form-select">
+            {% for s in states %}<option value="{{ s }}" {% if s == selected_state %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label small">Crime Type</label>
+        <select name="crime_type" class="form-select">
+            {% for c in crime_types %}<option value="{{ c }}" {% if c == selected_crime %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4"><button class="btn btn-primary w-100">Show Trend</button></div>
+</form>
+<div class="card p-3 chart-box"><canvas id="lineChart"></canvas></div>
+{% endblock %}
+{% block scripts %}
+<script>
+new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+        labels: {{ line_years|safe }},
+        datasets: [{ label: 'Crime Count', data: {{ line_counts|safe }}, borderColor: '#10b981', fill: false }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
+{% endblock %}

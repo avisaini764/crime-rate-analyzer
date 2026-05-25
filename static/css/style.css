@@ -1,0 +1,25 @@
+body { background: #f0f4f8; }
+.sidebar {
+    min-height: 100vh;
+    background: #1e293b;
+    color: #fff;
+}
+.sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+.sidebar a:hover { background: #334155; color: #fff; }
+.card { border: none; box-shadow: 0 2px 12px rgba(0,0,0,.08); border-radius: 10px; }
+.chart-wrap { position: relative; height: 320px; width: 100%; }
+.chart-pie { height: 340px; }
+.stat-card { transition: transform .2s, box-shadow .2s; }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.stat-card small { color: #64748b; text-transform: uppercase; font-size: 11px; }
+.stat-blue { border-left: 4px solid #3b82f6; }
+.stat-red { border-left: 4px solid #ef4444; }
+.stat-green { border-left: 4px solid #10b981; }
+.stat-purple { border-left: 4px solid #8b5cf6; }

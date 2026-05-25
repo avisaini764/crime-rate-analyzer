@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h3 class="mb-4">About Crime Rate Analyzer</h3>
+<div class="card p-4 mb-3">
+    <h5>What is this project?</h5>
+    <p>Crime Rate Analyzer is a web-based data analytics and machine learning application that studies crime records across Indian cities. It loads crime datasets from Excel/CSV files, visualizes patterns, compares cities, and predicts future crime levels using Linear Regression.</p>
+    <p class="mb-0">The system helps understand which cities report higher crime volumes, which crime categories are most common, and how crime trends change year by year.</p>
+</div>
+<div class="card p-4 mb-3">
+    <h5>Main Features</h5>
+    <ul class="mb-0">
+        <li><strong>Dashboard</strong> — Overview with total crimes, top city, charts for cities and crime types</li>
+        <li><strong>Trend Analysis</strong> — Year-wise line chart for any city and crime type</li>
+        <li><strong>Prediction</strong> — ML-based crime count prediction for a selected city and year</li>
+        <li><strong>City Comparison</strong> — Compare multiple cities on one chart</li>
+        <li><strong>Dynamic Dataset</strong> — Reads <code>datasets/crp.xlsx</code> and <code>new_dataset.xlsx</code> automatically</li>
+    </ul>
+</div>
+<div class="card p-4 mb-3">
+    <h5>Technology Used</h5>
+    <p class="mb-0">Python, Django, Pandas, NumPy, Scikit-learn, Bootstrap, Chart.js, SQLite, Pickle (model storage)</p>
+</div>
+<div class="card p-4 border-primary">
+    <p class="mb-0"><strong>Developed by:</strong> Avi Saini</p>
+</div>
+{% endblock %}
